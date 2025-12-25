@@ -1,0 +1,48 @@
+<div class="container">
+  <div class="left">
+    <div class="overlay">
+      <div class="branding">
+        <h1>Keep it<br />Private,<br />Keep it<br />Yours.</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="form-container">
+      <h2>Sign up</h2>
+      <p>Enter your email address below to get started. We’ll send a verification link and code to confirm your address.</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          required
+        />
+        <div *ngIf="form.get('email')?.invalid && form.get('email')?.touched" class="error">
+          Please enter a valid email address.
+        </div>
+
+        <div class="terms">
+          <input
+            type="checkbox"
+            id="acceptTerms"
+            formControlName="acceptTerms"
+            required
+          />
+          <label for="acceptTerms">
+            I agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.
+          </label>
+        </div>
+
+        <button type="submit" [disabled]="form.invalid">Send Verification Email</button>
+      </form>
+
+      <p class="privacy">
+        Your privacy is important to us. BYTLOCK will never share your email with third parties.
+      </p>
+    </div>
+  </div>
+</div>

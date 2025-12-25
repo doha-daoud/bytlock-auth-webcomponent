@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="left">
+    <div class="overlay">
+      <div class="branding">
+        <h1>Verify Your<br />Email &<br />Unlock Full<br />Protection</h1>
+        <p class="info">
+          We've sent a verification link and code to your email. Once you confirm, you'll have full access to BYTLOCK.
+          <br /><br />
+          <strong>Need help?</strong> Reach out to our support team any time.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="form-container">
+      <h2>Verify Your Email</h2>
+      <p>
+        If you clicked the link in your email, we’ll take you to the next step automatically.
+        If not, enter the code below.
+      </p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <label for="code">Verification Code</label>
+        <input 
+          id="code" 
+          type="text" 
+          formControlName="code" 
+          placeholder="123456" 
+          maxlength="6" 
+          required 
+        />
+
+        <div *ngIf="form.get('code')?.invalid && form.get('code')?.touched" class="error">
+          Please enter a valid 6-digit code.
+        </div>
+
+        <small class="resend">
+          Didn't receive an email? Click 
+          <a href="#" (click)="resendCode(); $event.preventDefault()">here</a> 
+          to request a new one.
+        </small>
+
+        <button type="submit" [disabled]="form.invalid || isLoading">
+          <ng-container *ngIf="!isLoading">Next</ng-container>
+          <ng-container *ngIf="isLoading">Loading...</ng-container>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="left">
+    <div class="overlay">
+      <div class="branding">
+        <h1>Secure Your<br />Account with<br />2FA</h1>
+        <p>
+          Two-Factor Authentication adds an extra layer of security to your BYTLOCK account.
+          Please enter the 6-digit code from your authenticator app.
+        </p>
+        <ul>
+          <li>Extra Protection: Prevents unauthorized access</li>
+          <li>Fast & Simple: Just a quick code entry</li>
+          <li>Stay Safe: Keep your account and data secure</li>
+        </ul>
+        <p class="help"><strong>Need help?</strong> Reach out to our support team any time.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="form-container">
+      <h2>2FA Code</h2>
+      <p>Please check your authenticator app to enter your code</p>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="code-inputs">
+          <input *ngFor="let ctrl of digitControls; let i = index"
+                 [formControl]="ctrl"
+                 maxlength="1"
+                 pattern="[0-9]"
+                 inputmode="numeric"
+                 class="digit-box"
+                 (keyup)="onKeyUp($event, i)" />
+        </div>
+
+        <a class="no-code" href="#">I Don’t Have My Code</a>
+
+        <button type="submit" [disabled]="!form.valid">Verify & Continue</button>
+
+        <div class="remember-option">
+          <label>
+            <input type="checkbox" formControlName="remember" />
+            Remember this device (no 2FA required next time)
+          </label>
+          <p class="disclaimer">
+            If you enable this option, you won’t be asked for a 2FA code next time you log in from this device.
+            For your security, avoid using this on public or shared devices.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

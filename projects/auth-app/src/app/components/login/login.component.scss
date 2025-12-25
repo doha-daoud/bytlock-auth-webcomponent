@@ -1,0 +1,167 @@
+.container-fluid {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+
+  .row {
+    max-width: 960px;
+    background-color: #fff;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  .left-panel {
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+  }
+
+  .right-panel {
+    background-color: #f5f5f5;
+
+    form {
+      max-width: 420px;
+      width: 100%;
+
+      h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-control {
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+
+        &:focus {
+          border-color: #1890ff;
+          box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.2);
+          outline: none;
+        }
+      }
+
+      .btn-primary {
+        background-color: #000;
+        color: #fff;
+        border: none;
+        font-weight: bold;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.5rem;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background-color: #111;
+        }
+
+        &:disabled {
+          background-color: #ccc;
+          color: #888;
+        }
+      }
+
+      .btn-outline-secondary {
+        border: 1px solid #ccc;
+        padding: 0.5rem 1rem;
+        font-size: 1.2rem;
+      }
+
+      .text-muted {
+        font-size: 0.875rem;
+        color: #555;
+      }
+    }
+  }
+
+  // 2FA Modal styles
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+
+    .modal-content {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 2rem;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      text-align: center;
+      position: relative;
+
+      .close-btn {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .pin-input-container {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+      }
+
+      .pin-box {
+        width: 3rem;
+        height: 3rem;
+        font-size: 1.5rem;
+        text-align: center;
+        border: 1px solid #ccc;
+        border-radius: 0.5rem;
+      }
+
+      .btn-success {
+        background-color: #28a745;
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1.5rem;
+
+        &:disabled {
+          background-color: #a5d6a7;
+          cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+// Optional: make PIN boxes smaller on very narrow screens
+@media (max-width: 360px) {
+  .modal-backdrop .modal-content {
+    padding: 1.5rem;
+  }
+
+  .pin-box {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+
+  .pin-input-container {
+    gap: 0.4rem;
+  }
+}
